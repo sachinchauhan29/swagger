@@ -1,0 +1,124 @@
+openapi: 3.0.0
+info:
+  title: Packcode Validation API
+  description: API for validating packcodes
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@example.com
+servers:
+  - url: https://prodcampaigns.com/swagger
+    description: Production server
+
+paths:
+  /Api/V1/packcheckapp:
+    post:
+      tags:
+        - Packcode
+      summary: Validate a packcode
+      description: Validates if a packcode exists and is available for use
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - packcode
+              properties:
+                packcode:
+                  type: string
+                  description: The packcode to validate
+                  example: "ABC123"
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "true"
+                  message:
+                    type: string
+                    example: "Packcode valid"
+        '400':
+          description: Invalid input or packcode already used
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "false"
+                  message:
+                    type: string
+                    example: "Packcode already used"
+        '405':
+          description: Invalid HTTP method
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "false"
+                  message:
+                    type: string
+                    example: "Invalid request method"
+
+  /Api/V1/users_details:
+    post:
+      tags:
+        - user-details
+      summary: Add user details
+      description: Adds user details to the database
+      requestBody:
+        required: true
+        content: 
+          application/json:
+            schema:
+              type: object
+              required:
+                - number
+                - packcode
+              properties:
+                number:
+                  type: string
+                  description: The user's number
+                  example: "1234567890"
+                packcode:
+                  type: string
+                  description: The packcode to validate
+                  example: "ABC123"
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "true"
+                  message:
+                    type: string
+                    example: "User details added successfully"
+        '405':
+          description: Invalid HTTP method
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "false"
+                  message:
+                    type: string
+                    example: "Invalid request method"

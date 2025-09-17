@@ -1,0 +1,26 @@
+RewriteEngine On
+
+# Set the base path
+RewriteBase /swagger/
+
+# Handle API requests first
+RewriteCond %{REQUEST_URI} ^/swagger/(api/.*) [NC]
+RewriteRule ^(.*)$ index.php/$1 [L]
+
+# Handle Swagger UI
+RewriteRule ^swagger/?$ index.php/swagger [L,NC]
+
+# Handle Swagger YAML
+RewriteRule ^swagger/yaml$ index.php/swagger/yaml [L,NC]
+
+# Allow direct access to Swagger files
+RewriteRule ^swagger\.yaml$ - [L,NC]
+RewriteRule ^index\.html$ - [L,NC]
+
+# Allow access to Swagger UI assets
+RewriteRule ^(.*\.(css|js|png|jpe?g|gif|ico|woff2?|ttf|eot|svg))$ - [L,NC]
+
+# Standard CodeIgniter rewrite rules
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L]
